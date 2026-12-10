@@ -1,6 +1,4 @@
-#include <iostream>
-#include <vector>
-#include <climits>
+#include <bits/stdc++.h>
 using namespace std;
 
 void printOptimalParens(const vector<vector<int>>& s, int i, int j) {
@@ -17,7 +15,7 @@ void printOptimalParens(const vector<vector<int>>& s, int i, int j) {
 int main() {
     int n;
     cout << "Enter number of matrices: ";
-    cin >> n;
+    cin >> n; 
 
     // Matrix A_i has dimensions p[i-1] x p[i]
     vector<int> p(n + 1);

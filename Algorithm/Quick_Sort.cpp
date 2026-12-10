@@ -1,17 +1,10 @@
-#include <iostream>
-#include <vector>
-#include <algorithm>
-#include <random>
-#include <chrono>
-#include <iomanip>
-#include <string>
+#include <bits/stdc++.h>
 using namespace std;
 using namespace std::chrono;
 
 int lomutoPartition(vector<int>& arr, int low, int high, long long& comparisons) {
     int pivot = arr[high];
     int i = low - 1;
-
     for (int j = low; j < high; j++) {
         comparisons++;
         if (arr[j] <= pivot) {
@@ -22,9 +15,6 @@ int lomutoPartition(vector<int>& arr, int low, int high, long long& comparisons)
     swap(arr[i + 1], arr[high]);
     return i + 1;
 }
-
-// Uses tail-call elimination on the larger partition to keep stack depth O(log n)
-// even on n = 1,000,000 worst-case inputs.
 void quickSort(vector<int>& arr, int low, int high, long long& comparisons) {
     while (low < high) {
         int p = lomutoPartition(arr, low, high, comparisons);
@@ -37,12 +27,9 @@ void quickSort(vector<int>& arr, int low, int high, long long& comparisons) {
         }
     }
 }
-
-// Constructs a permutation of [low..high] where arr[high] is always the exact median
 vector<int> generateBestCase(int low, int high) {
     if (low > high) return {};
     if (low == high) return {low};
-
     int mid = low + (high - low) / 2;
     vector<int> left = generateBestCase(low, mid - 1);
     vector<int> right = generateBestCase(mid + 1, high);

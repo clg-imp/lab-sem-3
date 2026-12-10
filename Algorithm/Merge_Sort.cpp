@@ -37,6 +37,13 @@ void mergeSort(vector<int>& arr, int left, int right, long long& comparisons) {
     mergeArrays(arr, left, mid, right, comparisons);
 }
 
+// vector<int> generateAverageCase(int n, mt19937& rng) {
+//     vector<int> arr(n);
+//     iota(arr.begin(), arr.end(), 1);
+//     shuffle(arr.begin(), arr.end(), rng);
+//     return arr;
+// }
+
 // Generates an input that maximizes merge comparisons at every recursion level
 void generateWorstCase(vector<int>& arr, int left, int right) {
     if (left >= right) return;

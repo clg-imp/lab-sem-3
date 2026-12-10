@@ -1,5 +1,4 @@
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
 void printArray(const vector<int>& arr) {
@@ -16,9 +15,7 @@ int main() {
 
     vector<int> arr(n);
     cout << "Enter elements: ";
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
+    for (int i = 0; i < n; i++) cin >> arr[i];
 
     long long comparisons = 0, shifts = 0;
 
@@ -32,9 +29,7 @@ int main() {
                 arr[j + 1] = arr[j];
                 shifts++;
                 j--;
-            } else {
-                break;
-            }
+            } else break;
         }
         arr[j + 1] = key;
 
