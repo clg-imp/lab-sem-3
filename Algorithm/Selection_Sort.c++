@@ -40,3 +40,23 @@ int main() {
 
     return 0;
 }
+
+ALGORITHM SelectionSort(A, n)
+    swaps ← 0
+
+    FOR i ← 0 TO n - 2 DO
+        min_idx ← i
+        FOR j ← i + 1 TO n - 1 DO
+            IF A[j] < A[min_idx] THEN
+                min_idx ← j
+            END IF
+        END FOR
+
+        IF min_idx ≠ i THEN
+            SWAP(A[i], A[min_idx])
+            swaps ← swaps + 1
+        END IF
+    END FOR
+
+    RETURN swaps
+END ALGORITHM
