@@ -47,3 +47,39 @@ int main() {
 
     return 0;
 }
+ALGORITHM BucketSort(A, n)
+    IF n ≤ 1 THEN
+        RETURN
+    END IF
+
+    min_val ← MIN(A)
+    max_val ← MAX(A)
+    IF max_val = min_val THEN
+        RETURN
+    END IF
+
+    num_buckets ← n
+    buckets ← ARRAY of num_buckets empty lists
+    range ← max_val - min_val
+
+    // 1. Scatter elements into buckets
+    FOR i ← 0 TO n - 1 DO
+        idx ← FLOOR(((A[i] - min_val) / range) * (num_buckets - 1))
+        APPEND A[i] TO buckets[idx]
+    END FOR
+
+    // 2. Sort each bucket and gather back into A
+    pos ← 0
+    FOR b ← 0 TO num_buckets - 1 DO
+        IF LENGTH(buckets[b]) ≤ 32 THEN
+            InsertionSort(buckets[b], LENGTH(buckets[b]))
+        ELSE
+            StandardSort(buckets[b])
+        END IF
+
+        FOR EACH val IN buckets[b] DO
+            A[pos] ← val
+            pos ← pos + 1
+        END FOR
+    END FOR
+END ALGORITHM
