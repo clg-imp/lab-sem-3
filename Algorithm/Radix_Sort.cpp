@@ -1,9 +1,4 @@
-#include <iostream>
-#include <vector>
-#include <random>
-#include <algorithm>
-#include <chrono>
-#include <iomanip>
+#include <bits/stdc++.h>
 using namespace std;
 using namespace std::chrono;
 
