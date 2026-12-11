@@ -36,3 +36,35 @@ int main() {
 
     return 0;
 }
+
+ALGORITHM CountingSort(A, n)
+    IF n ≤ 1 THEN
+        RETURN
+    END IF
+
+    min_val ← MIN(A)
+    max_val ← MAX(A)
+    range ← max_val - min_val + 1
+
+    count ← ARRAY of size range initialized to 0
+    output ← ARRAY of size n
+
+    // 1. Frequency count
+    FOR i ← 0 TO n - 1 DO
+        count[A[i] - min_val] ← count[A[i] - min_val] + 1
+    END FOR
+
+    // 2. Prefix sums for ending positions
+    FOR i ← 1 TO range - 1 DO
+        count[i] ← count[i] + count[i - 1]
+    END FOR
+
+    // 3. Stable placement from right to left
+    FOR i ← n - 1 DOWNTO 0 DO
+        shifted ← A[i] - min_val
+        output[count[shifted] - 1] ← A[i]
+        count[shifted] ← count[shifted] - 1
+    END FOR
+
+    A ← output
+END ALGORITHM
