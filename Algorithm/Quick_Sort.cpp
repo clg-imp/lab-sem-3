@@ -86,3 +86,43 @@ int main() {
     }
     return 0;
 }
+
+ALGORITHM HoarePartition(A, low, high)
+    rand_idx ← RANDOM_INT(low, high)
+    SWAP(A[low], A[rand_idx])
+    pivot ← A[low]
+
+    i ← low - 1
+    j ← high + 1
+
+    WHILE TRUE DO
+        REPEAT
+            i ← i + 1
+        UNTIL A[i] ≥ pivot
+
+        REPEAT
+            j ← j - 1
+        UNTIL A[j] ≤ pivot
+
+        IF i ≥ j THEN
+            RETURN j
+        END IF
+
+        SWAP(A[i], A[j])
+    END WHILE
+END ALGORITHM
+
+ALGORITHM QuickSort(A, low, high)
+    WHILE low < high DO
+        p ← HoarePartition(A, low, high)
+
+        // Recurse on smaller subarray, loop on larger subarray
+        IF (p - low) < (high - p) THEN
+            QuickSort(A, low, p)
+            low ← p + 1
+        ELSE
+            QuickSort(A, p + 1, high)
+            high ← p
+        END IF
+    END WHILE
+END ALGORITHM
