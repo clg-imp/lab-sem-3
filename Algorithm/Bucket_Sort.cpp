@@ -1,15 +1,13 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Expected O(n) time on uniform distributions, O(n log n) worst-case cap
 void bucketSortCP(vector<double>& a) {
-    int n = (int)a.size();
+    int n = a.size();
     if (n <= 1) return;
 
     double min_val = *min_element(a.begin(), a.end());
     double max_val = *max_element(a.begin(), a.end());
 
-    // All elements are identical; already sorted
     if (max_val == min_val) return;
 
     int num_buckets = n;
