@@ -78,3 +78,54 @@ int main() {
     }
     return 0;
 }
+
+ALGORITHM RadixSort32(A, n)
+    IF n ≤ 1 THEN
+        RETURN
+    END IF
+
+    BASE ← 256
+    MASK ← 255
+    SIGN_BIT ← 2^31
+
+    U ← ARRAY of size n
+    temp ← ARRAY of size n
+
+    // Map signed integers to monotonic unsigned integers
+    FOR i ← 0 TO n - 1 DO
+        U[i] ← A[i] XOR SIGN_BIT
+    END FOR
+
+    FOR shift ← 0 TO 24 STEP 8 DO
+        count ← ARRAY of size BASE initialized to 0
+
+        // 1. Count byte frequencies
+        FOR i ← 0 TO n - 1 DO
+            byte_val ← (U[i] >> shift) AND MASK
+            count[byte_val] ← count[byte_val] + 1
+        END FOR
+
+        // 2. Prefix sums for 0-based starting offsets
+        total ← 0
+        FOR b ← 0 TO BASE - 1 DO
+            c ← count[b]
+            count[b] ← total
+            total ← total + c
+        END FOR
+
+        // 3. Stable scatter into temp
+        FOR i ← 0 TO n - 1 DO
+            byte_val ← (U[i] >> shift) AND MASK
+            temp[count[byte_val]] ← U[i]
+            count[byte_val] ← count[byte_val] + 1
+        END FOR
+
+        SWAP(U, temp)
+    END FOR
+
+    // Restore original signed integers
+    FOR i ← 0 TO n - 1 DO
+        A[i] ← U[i] XOR SIGN_BIT
+    END FOR
+END ALGORITHM
+
