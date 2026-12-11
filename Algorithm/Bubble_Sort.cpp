@@ -38,3 +38,26 @@ int main() {
 
     return 0;
 }
+
+ALGORITHM BubbleSort(A, n)
+    swaps ← 0
+    passes ← 0
+
+    FOR i ← 0 TO n - 2 DO
+        swapped ← FALSE
+        FOR j ← 0 TO n - i - 2 DO
+            IF A[j] > A[j + 1] THEN
+                SWAP(A[j], A[j + 1])
+                swaps ← swaps + 1
+                swapped ← TRUE
+            END IF
+        END FOR
+
+        IF swapped = FALSE THEN
+            BREAK
+        END IF
+        passes ← passes + 1
+    END FOR
+
+    RETURN (swaps, passes)
+END ALGORITHM
