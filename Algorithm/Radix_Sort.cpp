@@ -3,9 +3,8 @@ using namespace std;
 using namespace std::chrono;
 
 void countingSortByDigit(vector<int>& arr, int exp, long long& operations) {
-    int n = (int)arr.size();
-    vector<int> output(n);
-    int count[10] = {0};
+    int n = arr.size();
+    vector<int> output(n),count(10,0);
 
     // Count digit frequencies
     for (int i = 0; i < n; i++) {
