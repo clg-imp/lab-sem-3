@@ -5,28 +5,21 @@ using namespace std::chrono;
 void countingSortByDigit(vector<int>& arr, int exp, long long& operations) {
     int n = arr.size();
     vector<int> output(n),count(10,0);
-
-    // Count digit frequencies
     for (int i = 0; i < n; i++) {
         int digit = (arr[i] / exp) % 10;
         count[digit]++;
         operations++;
     }
-
-    // Prefix sums
     for (int i = 1; i < 10; i++) {
         count[i] += count[i - 1];
         operations++;
     }
-
-    // Build sorted output for current digit
     for (int i = n - 1; i >= 0; i--) {
         int digit = (arr[i] / exp) % 10;
         output[count[digit] - 1] = arr[i];
         count[digit]--;
         operations++;
     }
-
     arr = output;
 }
 
@@ -60,7 +53,7 @@ int main() {
     for (size_t idx = 0; idx < maxValues.size(); idx++) {
         int maxVal = maxValues[idx];
         int digits = (int)idx + 2;
-        int minVal = maxVal / 10 + 1; // Ensures exact d-digit numbers
+        int minVal = maxVal / 10 + 1; 
         uniform_int_distribution<int> dist(minVal, maxVal);
 
         vector<int> arr(n);
