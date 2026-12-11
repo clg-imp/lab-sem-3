@@ -103,3 +103,74 @@ int main() {
     }
     return 0;
 }
+
+ALGORITHM MergeArrays(A, left, mid, right, temp)
+    i ← left
+    j ← mid + 1
+    k ← left
+
+    WHILE i ≤ mid AND j ≤ right DO
+        IF A[i] ≤ A[j] THEN
+            temp[k] ← A[i]
+            i ← i + 1
+        ELSE
+            temp[k] ← A[j]
+            j ← j + 1
+        END IF
+        k ← k + 1
+    END WHILE
+
+    WHILE i ≤ mid DO
+        temp[k] ← A[i]
+        i ← i + 1
+        k ← k + 1
+    END WHILE
+
+    WHILE j ≤ right DO
+        temp[k] ← A[j]
+        j ← j + 1
+        k ← k + 1
+    END WHILE
+
+    FOR idx ← left TO right DO
+        A[idx] ← temp[idx]
+    END FOR
+END ALGORITHM
+
+ALGORITHM MergeSort(A, left, right, temp)
+    IF left ≥ right THEN
+        RETURN
+    END IF
+
+    mid ← left + FLOOR((right - left) / 2)
+    MergeSort(A, left, mid, temp)
+    MergeSort(A, mid + 1, right, temp)
+    MergeArrays(A, left, mid, right, temp)
+END ALGORITHM
+
+ALGORITHM BuildWorstCase(A, left, right)
+    IF left ≥ right THEN
+        RETURN
+    END IF
+
+    mid ← left + FLOOR((right - left) / 2)
+    n ← right - left + 1
+    temp ← ARRAY of size n
+
+    FOR i ← 0 TO n - 1 DO
+        temp[i] ← A[left + i]
+    END FOR
+
+    idx ← left
+    FOR i ← 0 TO n - 1 STEP 2 DO
+        A[idx] ← temp[i]
+        idx ← idx + 1
+    END FOR
+    FOR i ← 1 TO n - 1 STEP 2 DO
+        A[idx] ← temp[i]
+        idx ← idx + 1
+    END FOR
+
+    BuildWorstCase(A, left, mid)
+    BuildWorstCase(A, mid + 1, right)
+END ALGORITHM
