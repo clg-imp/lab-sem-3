@@ -44,3 +44,22 @@ int main() {
 
     return 0;
 }
+
+ALGORITHM InsertionSort(A, n)
+    shifts ← 0
+
+    FOR i ← 1 TO n - 1 DO
+        key ← A[i]
+        j ← i - 1
+
+        WHILE j ≥ 0 AND A[j] > key DO
+            A[j + 1] ← A[j]
+            shifts ← shifts + 1
+            j ← j - 1
+        END WHILE
+
+        A[j + 1] ← key
+    END FOR
+
+    RETURN shifts
+END ALGORITHM
